@@ -127,7 +127,7 @@
   }
 
   function renderPager(article) {
-    const index = state.documents.findIndex((item) => item.slug === document.slug);
+    const index = state.documents.findIndex((item) => item.slug === article.slug);
     const previous = index > 0 ? state.documents[index - 1] : null;
     const next = index >= 0 && index < state.documents.length - 1 ? state.documents[index + 1] : null;
     if (!previous && !next) return '';
@@ -169,7 +169,7 @@
       renderToc();
       updateActiveNav();
       if (push) history.pushState({ doc: slug }, '', `?doc=${encodeURIComponent(slug)}`);
-      article.title = `${article.title} — Threeebs Docs`;
+      window.document.title = `${article.title} — Threeebs Docs`;
       window.scrollTo({ top: 0, behavior: 'smooth' });
       closeMobileNav();
     } catch (error) {
@@ -181,7 +181,7 @@
   function showHome(push = true) {
     state.current = null;
     renderHome();
-    article.title = 'Threeebs Docs — Conhecimento que conecta';
+    window.document.title = 'Threeebs Docs — Conhecimento que conecta';
     if (push) history.pushState({}, '', './');
     window.scrollTo({ top: 0, behavior: 'smooth' });
     closeMobileNav();
