@@ -43,7 +43,7 @@ button { color: inherit; }
 .topbar { height: 68px; position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: 32px; padding: 0 34px; border-bottom: 1px solid var(--line); background: var(--topbar); backdrop-filter: blur(16px); }
 .brand { display: inline-flex; align-items: center; gap: 11px; min-width: 226px; color: var(--text); text-decoration: none !important; }
 .brand-mark { display: grid; place-items: center; width: 35px; height: 35px; border-radius: 12px; background: var(--brand); color: var(--bg); font-family: "Space Grotesk", sans-serif; font-size: 17px; font-weight: 700; letter-spacing: -2px; }
-.brand-name { font-family: "Space Grotesk", sans-serif; font-size: 17px; font-weight: 700; letter-spacing: -.7px; }
+.brand-name { font-family: "Anton", sans-serif; font-size: 19px; font-weight: 400; letter-spacing: .2px; }
 .brand-name span { margin-left: 5px; color: var(--muted); font-weight: 500; }
 .topbar-search { position: relative; display: flex; align-items: center; gap: 10px; width: min(510px, 48vw); height: 39px; padding: 0 11px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface-soft); color: var(--muted); }
 .topbar-search svg, .icon-button svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: 0 0 auto; }
@@ -111,7 +111,7 @@ kbd { flex: 0 0 auto; padding: 1px 6px; border: 1px solid var(--line); border-ra
 .hero { position: relative; margin: -7px 0 36px; padding: 39px 38px; overflow: hidden; border: 1px solid rgba(169,232,184,.16); border-radius: 17px; background: radial-gradient(circle at 90% 10%, rgba(169,232,184,.17), transparent 33%), linear-gradient(130deg, #13251a, #1b3b2a 72%, #234c34); color: #f1fbf3; box-shadow: var(--shadow); }
 .hero::after { position: absolute; right: 34px; bottom: -74px; color: rgba(201,245,211,.10); content: ":3"; font: 190px/1 "Space Grotesk", sans-serif; font-weight: 700; letter-spacing: -22px; pointer-events: none; }
 .hero-kicker { position: relative; z-index: 1; margin-bottom: 13px; color: #b6e9c2; font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; }
-.hero h1 { position: relative; z-index: 1; max-width: 570px; margin: 0; font: 700 clamp(34px, 5vw, 49px)/1.08 "Space Grotesk", sans-serif; letter-spacing: -2px; }
+.hero h1 { position: relative; z-index: 1; max-width: 570px; margin: 0; font: 400 clamp(37px, 5vw, 53px)/1.08 "Anton", sans-serif; letter-spacing: -2px; }
 .hero p { position: relative; z-index: 1; max-width: 520px; margin: 16px 0 0; color: #c5d7ca; font-size: 14px; line-height: 1.7; }
 .section-heading { margin: 0 0 15px; font: 700 17px "Space Grotesk", sans-serif; letter-spacing: -.3px; }
 .category-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 13px; margin: 0 0 34px; }
