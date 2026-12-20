@@ -160,7 +160,10 @@ function allDocuments(bool $withContent = false): array
         if ($byCategory !== 0) {
             return $byCategory;
         }
-        if ($a['order'] !== null && $b['order'] !== null && $a['order'] !== $b['order']) {\n            return $a['order'] <=> $b['order'];\n        }\n        return strnatcasecmp($a['path'], $b['path']);
+        if ($a['order'] !== null && $b['order'] !== null && $a['order'] !== $b['order']) {
+            return $a['order'] <=> $b['order'];
+        }
+        return strnatcasecmp($a['path'], $b['path']);
     });
 
     return $documents;
