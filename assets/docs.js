@@ -154,7 +154,7 @@
           ${renderPager(article)}
         </article>`;
       main.querySelectorAll('.article-body a').forEach((link) => {
-        const target = resolveMarkdownLink(link.getAttribute('href'), document.slug);
+        const target = resolveMarkdownLink(link.getAttribute('href'), article.slug);
         if (target) {
           link.dataset.docLink = target;
           link.href = `?doc=${encodeURIComponent(target)}`;
