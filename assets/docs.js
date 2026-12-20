@@ -20,10 +20,18 @@
   })[char]);
 
   const api = async (params) => {
-    const response = await fetch(`?api=${new URLSearchParams(params).toString()}`, {
+    const url = new URL(window.location.href);
+    url.search = new URLSearchParams(params).toString();
+    url.hash = '';
+    const response = await fetch(url.toString(), {
       headers: { 'Accept': 'application/json' },
-      credentials: 'same-origin'
+      credentials: 'same-origin',
+      cache: 'no-store'
     });
+    const contentType = response.headers.get('content-type') || '';
+    if (!contentType.includes('application/json')) {
+      throw new Error('O servidor não retornou JSON. Verifique a versão publicada do Threeebs Docs.');
+    }
     const data = await response.json();
     if (!response.ok) throw new Error(data.error || 'Não foi possível carregar o conteúdo.');
     return data;
@@ -282,7 +290,8 @@
       if (slug) await openDocument(slug, false);
       else renderHome();
     } catch (error) {
-      main.innerHTML = `<div class="empty-state"><strong>Não foi possível carregar a documentação.</strong>${escapeHtml(error.message)}</div>`;
+      nav.innerHTML = `<div class="empty-state"><strong>Não foi possível carregar a navegação.</strong>${escapeHtml(error.message)}</div>`;
+      main.innerHTML = `<div class="content-inner"><div class="empty-state"><strong>Não foi possível carregar a documentação.</strong>${escapeHtml(error.message)}</div></div>`;
     }
   }
 

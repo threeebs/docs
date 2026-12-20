@@ -135,18 +135,19 @@ O repositório também contém a aplicação web do **Threeebs Docs**, publicada
 Os artigos são arquivos Markdown e são descobertos automaticamente:
 
 ```text
-docs/
-  index.md
-  empresa/
-  produto/
-usuarios/
-  01-primeiros-passos.md
-threeebs-codes/
-  01-visao-geral.md
-index.php
-assets/
-  docs.css
-  docs.js
+public/
+  index.php
+  assets/
+    docs.css
+    docs.js
+  docs/
+    index.md
+    empresa/
+    produto/
+  usuarios/
+    01-primeiros-passos.md
+  threeebs-codes/
+    01-visao-geral.md
 ```
 
 - `docs/`: documentação geral, institucional e de produtos.
@@ -177,7 +178,7 @@ O título também pode ser obtido do primeiro cabeçalho `#` quando o metadado n
 
 ### Aplicação
 
-A aplicação utiliza PHP 8.3 ou superior, sem banco de dados para armazenar artigos. O PHP lê os arquivos Markdown e disponibiliza endpoints JSON para navegação, leitura e pesquisa. O navegador renderiza Markdown com sanitização de HTML.
+A aplicação utiliza PHP 8.3 ou superior, sem banco de dados para armazenar artigos. Todos os arquivos da aplicação e os diretórios Markdown ficam dentro da raiz pública do próprio projeto ThreeebsCode (`public/`). O PHP usa `__DIR__` como raiz de conteúdo e lê somente `docs/`, `usuarios/` e `threeebs-codes/` desse ambiente. Isso é compatível com o runtime PHP isolado, que monta somente o projeto em `/var/www/project` e em modo somente leitura. A aplicação não tenta acessar o storage global, diretórios de outros projetos ou arquivos fora do projeto. O navegador consome os endpoints JSON e renderiza Markdown com sanitização de HTML.
 
 Endpoints internos:
 
