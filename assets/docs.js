@@ -126,7 +126,7 @@
     ).join('');
   }
 
-  function renderPager(document) {
+  function renderPager(article) {
     const index = state.documents.findIndex((item) => item.slug === document.slug);
     const previous = index > 0 ? state.documents[index - 1] : null;
     const next = index >= 0 && index < state.documents.length - 1 ? state.documents[index + 1] : null;
@@ -140,18 +140,18 @@
   async function openDocument(slug, push = true) {
     main.innerHTML = '<div class="content-loading"><span class="loader"></span><span>Carregando artigo…</span></div>';
     try {
-      const document = await api({ api: 'doc', slug });
-      state.current = document;
-      const html = DOMPurify.sanitize(marked.parse(document.content || ''));
+      const article = await api({ api: 'doc', slug });
+      state.current = article;
+      const html = DOMPurify.sanitize(marked.parse(article.content || ''));
       main.innerHTML = `
         <article class="content-inner">
-          <div class="breadcrumb"><a href="./" data-home>Início</a><span class="sep">/</span><span>${escapeHtml(document.categoryLabel)}</span><span class="sep">/</span><span>${escapeHtml(document.title)}</span></div>
-          <div class="eyebrow"><span class="eyebrow-dot"></span>${escapeHtml(document.categoryLabel)}</div>
-          <h1 class="page-title">${escapeHtml(document.title)}</h1>
-          ${document.description ? `<p class="page-description">${escapeHtml(document.description)}</p>` : ''}
-          <div class="article-meta"><span>◷ Atualizado em ${new Intl.DateTimeFormat('pt-BR', { dateStyle: 'medium' }).format(new Date(document.updatedAt))}</span><span>↗ Conteúdo Markdown</span></div>
+          <div class="breadcrumb"><a href="./" data-home>Início</a><span class="sep">/</span><span>${escapeHtml(article.categoryLabel)}</span><span class="sep">/</span><span>${escapeHtml(article.title)}</span></div>
+          <div class="eyebrow"><span class="eyebrow-dot"></span>${escapeHtml(article.categoryLabel)}</div>
+          <h1 class="page-title">${escapeHtml(article.title)}</h1>
+          ${article.description ? `<p class="page-description">${escapeHtml(article.description)}</p>` : ''}
+          <div class="article-meta"><span>◷ Atualizado em ${new Intl.DateTimeFormat('pt-BR', { dateStyle: 'medium' }).format(new Date(article.updatedAt))}</span><span>↗ Conteúdo Markdown</span></div>
           <div class="article-body">${html}</div>
-          ${renderPager(document)}
+          ${renderPager(article)}
         </article>`;
       main.querySelectorAll('.article-body a').forEach((link) => {
         const target = resolveMarkdownLink(link.getAttribute('href'), document.slug);
@@ -169,7 +169,7 @@
       renderToc();
       updateActiveNav();
       if (push) history.pushState({ doc: slug }, '', `?doc=${encodeURIComponent(slug)}`);
-      document.title = `${document.title} — Threeebs Docs`;
+      article.title = `${article.title} — Threeebs Docs`;
       window.scrollTo({ top: 0, behavior: 'smooth' });
       closeMobileNav();
     } catch (error) {
@@ -181,7 +181,7 @@
   function showHome(push = true) {
     state.current = null;
     renderHome();
-    document.title = 'Threeebs Docs — Conhecimento que conecta';
+    article.title = 'Threeebs Docs — Conhecimento que conecta';
     if (push) history.pushState({}, '', './');
     window.scrollTo({ top: 0, behavior: 'smooth' });
     closeMobileNav();
