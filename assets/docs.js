@@ -20,7 +20,7 @@
   })[char]);
 
   const api = async (params) => {
-    const response = await fetch(`?api=${new URLSearchParams(params).toString()}`, {
+    const response = await fetch(`?${new URLSearchParams(params).toString()}`, {
       headers: { 'Accept': 'application/json' },
       credentials: 'same-origin'
     });
