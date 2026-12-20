@@ -145,6 +145,7 @@ function allDocuments(bool $withContent = false): array
                 'title' => $meta['title'],
                 'description' => $meta['description'],
                 'path' => $file['relative'],
+                'order' => $meta['order'],
             ];
             if ($withContent) {
                 $entry['content'] = $meta['markdown'];
@@ -159,7 +160,7 @@ function allDocuments(bool $withContent = false): array
         if ($byCategory !== 0) {
             return $byCategory;
         }
-        return strnatcasecmp($a['path'], $b['path']);
+        if ($a['order'] !== null && $b['order'] !== null && $a['order'] !== $b['order']) {\n            return $a['order'] <=> $b['order'];\n        }\n        return strnatcasecmp($a['path'], $b['path']);
     });
 
     return $documents;
