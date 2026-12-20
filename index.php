@@ -273,7 +273,7 @@ if ($api !== '') {
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/docs.css?v=20261220-dark-default">
+  <link rel="stylesheet" href="assets/docs.css?v=20261220-sidebar-accordion">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.11.1/styles/github-dark.min.css">
 </head>
 <body>
@@ -333,6 +333,6 @@ if ($api !== '') {
   <script src="https://cdn.jsdelivr.net/npm/marked@15.0.7/marked.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
-  <script src="assets/docs.js?v=20261220-runtime-api" defer></script>
+  <script src="assets/docs.js?v=20261220-sidebar-accordion" defer></script>
 </body>
 </html>
