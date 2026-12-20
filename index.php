@@ -8,9 +8,9 @@ declare(strict_types=1);
  */
 
 const DOC_CATEGORIES = [
-    'docs' => ['label' => 'Documentação', 'description' => 'Conheça a Threeebs, seus produtos e princípios.', 'icon' => 'book-open'],
     'usuarios' => ['label' => 'Usuários', 'description' => 'Guias para utilizar os serviços e recursos Threeebs.', 'icon' => 'users'],
     'threeebs-codes' => ['label' => 'Threeebs Codes', 'description' => 'Documentação técnica para desenvolvimento e integração.', 'icon' => 'code-2'],
+    'docs' => ['label' => 'Sobre a Threeebs', 'description' => 'Conheça a Threeebs, seus produtos e princípios.', 'icon' => 'book-open'],
 ];
 
 function jsonResponse(array $data, int $status = 200): never
