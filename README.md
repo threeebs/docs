@@ -122,3 +122,67 @@ Os documentos registram a direção atual da empresa e do produto, mas continuam
 Quer conversar sobre uma ideia, projeto ou parceria?
 
 **E-mail:** [threeebsite@gmail.com](mailto:threeebsite@gmail.com)
+
+
+---
+
+## Portal de documentação
+
+O repositório também contém a aplicação web do **Threeebs Docs**, publicada em `docs.3eb.site`.
+
+### Estrutura de conteúdo
+
+Os artigos são arquivos Markdown e são descobertos automaticamente:
+
+```text
+docs/
+  index.md
+  empresa/
+  produto/
+usuarios/
+  01-primeiros-passos.md
+threeebs-codes/
+  01-visao-geral.md
+index.php
+assets/
+  docs.css
+  docs.js
+```
+
+- `docs/`: documentação geral, institucional e de produtos.
+- `usuarios/`: guias de uso para clientes e usuários.
+- `threeebs-codes/`: documentação técnica para desenvolvimento e integrações.
+
+### Ordem e metadados
+
+Os arquivos são ordenados naturalmente pelo caminho. Use prefixos numéricos para controlar a sequência:
+
+```text
+01-primeiros-passos.md
+02-criar-conta.md
+03-gerenciar-projeto.md
+```
+
+Metadados opcionais no início do Markdown:
+
+```yaml
+---
+title: Título do artigo
+description: Resumo exibido na navegação e na página.
+order: 1
+---
+```
+
+O título também pode ser obtido do primeiro cabeçalho `#` quando o metadado não estiver presente.
+
+### Aplicação
+
+A aplicação utiliza PHP 8.3 ou superior, sem banco de dados para armazenar artigos. O PHP lê os arquivos Markdown e disponibiliza endpoints JSON para navegação, leitura e pesquisa. O navegador renderiza Markdown com sanitização de HTML.
+
+Endpoints internos:
+
+- `?api=nav`: categorias e índice dos artigos.
+- `?api=doc&slug=docs/empresa/sobre-mae`: conteúdo de um artigo.
+- `?api=search&q=termo`: pesquisa global.
+
+A pesquisa percorre as três categorias públicas. Não publique segredos, tokens, credenciais ou informações internas nos arquivos Markdown.
