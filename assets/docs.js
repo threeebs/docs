@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const state = { documents: [], categories: {}, current: null, searchTimer: null };
+  const state = { documents: [], categories: {}, current: null, searchTimer: null, expandedCategories: new Set() };
   const $ = (selector) => document.querySelector(selector);
   const nav = $('#sidebar-nav');
   const main = $('#main-content');
@@ -43,10 +43,17 @@
   function categoryMarkup(category, docs) {
     const info = state.categories[category] || {};
     const items = docs.filter((doc) => doc.category === category);
+    const expanded = state.expandedCategories.has(category);
     return `
-      <section class="category-block">
-        <div class="category-label">${icons[info.icon] || ''}<span>${escapeHtml(info.label || category)}</span></div>
-        ${items.map((doc) => `<a class="nav-link" data-doc-link="${escapeHtml(doc.slug)}" href="?doc=${encodeURIComponent(doc.slug)}">${escapeHtml(doc.title)}</a>`).join('')}
+      <section class="category-block${expanded ? ' expanded' : ''}">
+        <button class="category-toggle" type="button" data-category-toggle="${escapeHtml(category)}" aria-expanded="${expanded}">
+          <span class="category-toggle-main">${icons[info.icon] || ''}<span>${escapeHtml(info.label || category)}</span></span>
+          <span class="category-count">${items.length}</span>
+          <svg class="category-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+        </button>
+        <div class="category-items"${expanded ? '' : ' hidden'}>
+          ${items.length ? items.map((doc) => `<a class="nav-link" data-doc-link="${escapeHtml(doc.slug)}" href="?doc=${encodeURIComponent(doc.slug)}">${escapeHtml(doc.title)}</a>`).join('') : '<div class="category-empty">Nenhum artigo publicado.</div>'}
+        </div>
       </section>`;
   }
 
@@ -153,6 +160,8 @@
     try {
       const article = await api({ api: 'doc', slug });
       state.current = article;
+      state.expandedCategories.add(article.category);
+      renderNav();
       const html = DOMPurify.sanitize(marked.parse(article.content || ''));
       main.innerHTML = `
         <article class="content-inner">
@@ -227,6 +236,15 @@
   }
 
   document.addEventListener('click', (event) => {
+    const categoryToggle = event.target.closest('[data-category-toggle]');
+    if (categoryToggle) {
+      const category = categoryToggle.dataset.categoryToggle;
+      if (state.expandedCategories.has(category)) state.expandedCategories.delete(category);
+      else state.expandedCategories.add(category);
+      renderNav();
+      return;
+    }
+
     const docLink = event.target.closest('[data-doc-link]');
     if (docLink) {
       event.preventDefault();
