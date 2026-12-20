@@ -97,6 +97,7 @@
     if (!clean.toLowerCase().endsWith('.md')) return null;
 
     let path = clean.replace(/^\.\//, '');
+    const categories = Object.keys(state.categories);
     if (path.startsWith('../')) {
       const currentDir = currentSlug.split('/').slice(0, -1);
       const parts = currentDir.concat(path.split('/'));
@@ -106,6 +107,8 @@
         else if (part && part !== '.') normalized.push(part);
       });
       path = normalized.join('/');
+    } else if (!categories.some((category) => path.startsWith(category + '/'))) {
+      path = currentSlug.split('/').slice(0, -1).concat(path).join('/');
     }
     return path.replace(/\.md$/i, '');
   }
