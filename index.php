@@ -22,6 +22,32 @@ function jsonResponse(array $data, int $status = 200): never
     exit;
 }
 
+
+function textLength(string $value): int
+{
+    return function_exists('mb_strlen') ? mb_strlen($value, 'UTF-8') : strlen($value);
+}
+
+function textLower(string $value): string
+{
+    return function_exists('mb_strtolower') ? mb_strtolower($value, 'UTF-8') : strtolower($value);
+}
+
+function textPosition(string $haystack, string $needle): int|false
+{
+    return function_exists('mb_stripos')
+        ? mb_stripos($haystack, $needle, 0, 'UTF-8')
+        : stripos($haystack, $needle);
+}
+
+function textSlice(string $value, int $start, ?int $length = null): string
+{
+    if (function_exists('mb_substr')) {
+        return mb_substr($value, $start, $length, 'UTF-8');
+    }
+    return $length === null ? substr($value, $start) : substr($value, $start, $length);
+}
+
 function contentRoot(): string
 {
     return __DIR__;
@@ -89,7 +115,7 @@ function markdownMeta(string $markdown, string $fallback): array
     $description = $meta['description'] ?? $meta['summary'] ?? '';
     if ($description === '') {
         $plain = trim(preg_replace('/\s+/', ' ', strip_tags($markdown)) ?? '');
-        $description = mb_substr($plain, 0, 180);
+        $description = textSlice($plain, 0, 180);
     }
 
     return [
@@ -201,20 +227,20 @@ if ($api !== '') {
 
     if ($api === 'search') {
         $query = trim((string)($_GET['q'] ?? ''));
-        if (mb_strlen($query) < 2) {
+        if (textLength($query) < 2) {
             jsonResponse(['query' => $query, 'results' => []]);
         }
 
-        $needle = mb_strtolower($query);
+        $needle = textLower($query);
         $results = [];
         foreach (allDocuments(true) as $document) {
             $text = strip_tags($document['content']);
-            $position = mb_stripos($text, $query);
-            if ($position === false && mb_stripos($document['title'], $query) === false) {
+            $position = textPosition($text, $query);
+            if ($position === false && textPosition($document['title'], $query) === false) {
                 continue;
             }
             $start = max(0, ($position === false ? 0 : $position) - 90);
-            $snippet = mb_substr($text, $start, 220);
+            $snippet = textSlice($text, $start, 220);
             $results[] = [
                 'slug' => $document['slug'],
                 'title' => $document['title'],
